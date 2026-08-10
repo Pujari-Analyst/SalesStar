@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Channappa Pujari | Business Analyst</title>
+
+    <style>
+        /* =========================
+           RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0b0f19;
+            color: #f5f7fb;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(12px);
+
+            border-bottom: 1px solid #1d2535;
+        }
+
+        .nav-inner {
+            height: 70px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #7c5cff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: #aab3c5;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+
+            padding-top: 70px;
+
+            background:
+                radial-gradient(
+                    circle at 80% 20%,
+                    rgba(124, 92, 255, 0.18),
+                    transparent 35%
+                ),
+                #0b0f19;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .tagline {
+            display: inline-block;
+
+            color: #9b87ff;
+            background: rgba(124, 92, 255, 0.1);
+
+            border: 1px solid rgba(124, 92, 255, 0.25);
+
+            padding: 7px 13px;
+            border-radius: 30px;
+
+            font-size: 13px;
+
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 7vw, 78px);
+            line-height: 1.05;
+
+            letter-spacing: -3px;
+
+            margin-bottom: 25px;
+        }
+
+        .gradient {
+            background: linear-gradient(
+                90deg,
+                #8b72ff,
+                #3dd9ff
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            color: transparent;
+        }
+
+        .hero p {
+            color: #9da8ba;
+
+            font-size: 18px;
+
+            max-width: 680px;
+
+            margin-bottom: 35px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 21px;
+
+            border-radius: 9px;
+
+            font-size: 14px;
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #7c5cff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #6d4df0;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 1px solid #30394d;
+            color: #d8deea;
+        }
+
+        .btn-outline:hover {
+            border-color: #7c5cff;
+            color: white;
+        }
+
+        /* =========================
+           SECTIONS
+        ========================= */
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            margin-bottom: 45px;
+        }
+
+        .section-title small {
+            color: #8b72ff;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            font-size: 12px;
+
+            font-weight: bold;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+            margin-top: 8px;
+        }
+
+        .section-title p {
+            color: #8994a8;
+
+            max-width: 650px;
+
+            margin-top: 10px;
+        }
+
+        /* =========================
+           ABOUT
+        ========================= */
+
+        .about {
+            background: #0e1420;
+        }
+
+        .about-grid {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 50px;
+        }
+
+        .about-text p {
+            color: #9da8ba;
+
+            margin-bottom: 18px;
+        }
+
+        .about-card {
+            padding: 30px;
+
+            background: #131a28;
+
+            border: 1px solid #202a3c;
+
+            border-radius: 16px;
+        }
+
+        .about-card h3 {
+            margin-bottom: 20px;
+        }
+
+        .facts {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 15px;
+        }
+
+        .fact {
+            padding: 18px;
+
+            background: #0d1320;
+
+            border-radius: 10px;
+
+            border: 1px solid #202a3c;
+        }
+
+        .fact strong {
+            display: block;
+
+            font-size: 22px;
+
+            color: #8f7aff;
+        }
+
+        .fact span {
+            color: #8994a8;
+
+            font-size: 12px;
+        }
+
+        /* =========================
+           SKILLS
+        ========================= */
+
+        .skills {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+        }
+
+        .skill {
+            padding: 9px 13px;
+
+            background: #141b2a;
+
+            border: 1px solid #263047;
+
+            border-radius: 7px;
+
+            color: #cbd3e2;
+
+            font-size: 13px;
+        }
+
+        /* =========================
+           PROJECTS
+        ========================= */
+
+        .projects {
+            background: #0e1420;
+        }
+
+        .project-grid {
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 20px;
+        }
+
+        .project {
+            padding: 28px;
+
+            background: #131a28;
+
+            border: 1px solid #202a3c;
+
+            border-radius: 16px;
+
+            transition: 0.3s;
+        }
+
+        .project:hover {
+            transform: translateY(-5px);
+
+            border-color: #5e4bc4;
+        }
+
+        .project-number {
+            color: #7c5cff;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            margin-bottom: 15px;
+        }
+
+        .project h3 {
+            font-size: 21px;
+
+            margin-bottom: 10px;
+        }
+
+        .project p {
+            color: #8994a8;
+
+            font-size: 14px;
+
+            margin-bottom: 18px;
+        }
+
+        /* =========================
+           EXPERIENCE
+        ========================= */
+
+        .experience {
+            max-width: 800px;
+        }
+
+        .job {
+            position: relative;
+
+            padding-left: 30px;
+
+            border-left: 1px solid #30394d;
+
+            margin-bottom: 40px;
+        }
+
+        .job::before {
+            content: "";
+
+            position: absolute;
+
+            left: -5px;
+            top: 5px;
+
+            width: 9px;
+            height: 9px;
+
+            background: #7c5cff;
+
+            border-radius: 50%;
+        }
+
+        .job-date {
+            color: #8b72ff;
+
+            font-size: 13px;
+
+            margin-bottom: 5px;
+        }
+
+        .job h3 {
+            font-size: 20px;
+        }
+
+        .company {
+            color: #8994a8;
+
+            margin-bottom: 12px;
+        }
+
+        .job p {
+            color: #8994a8;
+
+            font-size: 14px;
+        }
+
+        /* =========================
+           CONTACT
+        ========================= */
+
+        .contact {
+            background:
+                radial-gradient(
+                    circle at 50% 100%,
+                    rgba(124, 92, 255, 0.12),
+                    transparent 35%
+                ),
+                #0b0f19;
+        }
+
+        .contact-box {
+            max-width: 700px;
+
+            margin: auto;
+
+            text-align: center;
+        }
+
+        .contact-box h2 {
+            font-size: 42px;
+
+            margin-bottom: 15px;
+        }
+
+        .contact-box p {
+            color: #8994a8;
+
+            margin-bottom: 30px;
+        }
+
+        .contact-links {
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 12px;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            border-top: 1px solid #1d2535;
+
+            padding: 25px 0;
+
+            color: #687388;
+
+            font-size: 13px;
+
+            text-align: center;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 768px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .about-grid,
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .facts {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            section {
+                padding: 75px 0;
+            }
+
+            .section-title h2 {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .container {
+                width: 88%;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .facts {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-box h2 {
+                font-size: 32px;
+            }
+
+            .buttons,
+            .contact-links {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <div class="container nav-inner">
+
+            <a href="#home" class="logo">
+                Channappa<span>.</span>
+            </a>
+
+            <div class="nav-links">
+
+                <a href="#home">Home</a>
+
+                <a href="#about">About</a>
+
+                <a href="#skills">Skills</a>
+
+                <a href="#projects">Projects</a>
+
+                <a href="#experience">Experience</a>
+
+                <a href="#contact">Contact</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+        <div class="container">
+
+            <div class="hero-content">
+
+                <div class="tagline">
+                    Senior Business Analyst
+                </div>
+
+                <h1>
+
+                    Turning
+
+                    <span class="gradient">
+                        Data
+                    </span>
+
+                    Into
+
+                    <span class="gradient">
+                        Decisions.
+                    </span>
+
+                </h1>
+
+                <p>
+
+                    I build business intelligence solutions,
+                    Power BI dashboards, automated reporting systems
+                    and data-driven processes that help businesses
+                    make better decisions.
+
+                </p>
+
+                <div class="buttons">
+
+                    <a
+                        href="#projects"
+                        class="btn btn-primary">
+
+                        View My Work →
+
+                    </a>
+
+                    <a
+                        href="#contact"
+                        class="btn btn-outline">
+
+                        Get In Touch
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="about" id="about">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <small>
+                    About Me
+                </small>
+
+                <h2>
+                    Analytics with business context.
+                </h2>
+
+                <p>
+                    I combine business knowledge, analytics and
+                    technology to solve practical operational problems.
+                </p>
+
+            </div>
+
+
+            <div class="about-grid">
+
+                <div class="about-text">
+
+                    <p>
+                        I'm a Business Analyst with 11+ years of
+                        experience across healthcare, pharma distribution,
+                        retail operations and business intelligence.
+                    </p>
+
+                    <p>
+                        My work involves transforming raw operational
+                        data into dashboards, KPIs, reports and
+                        automation solutions that management teams
+                        can actually use.
+                    </p>
+
+                    <p>
+                        My core toolkit includes Power BI, DAX, SQL,
+                        Python, Excel and process automation.
+                    </p>
+
+                </div>
+
+
+                <div class="about-card">
+
+                    <h3>
+                        At a Glance
+                    </h3>
+
+                    <div class="facts">
+
+                        <div class="fact">
+
+                            <strong>11+</strong>
+
+                            <span>
+                                Years Experience
+                            </span>
+
+                        </div>
+
+                        <div class="fact">
+
+                            <strong>BI</strong>
+
+                            <span>
+                                Business Intelligence
+                            </span>
+
+                        </div>
+
+                        <div class="fact">
+
+                            <strong>Power BI</strong>
+
+                            <span>
+                                Dashboard Development
+                            </span>
+
+                        </div>
+
+                        <div class="fact">
+
+                            <strong>SQL</strong>
+
+                            <span>
+                                Data Analysis
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SKILLS -->
+
+    <section id="skills">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <small>
+                    Skills
+                </small>
+
+                <h2>
+                    My toolkit.
+                </h2>
+
+            </div>
+
+
+            <div class="skills">
+
+                <span class="skill">Power BI</span>
+
+                <span class="skill">DAX</span>
+
+                <span class="skill">Power Query</span>
+
+                <span class="skill">SQL</span>
+
+                <span class="skill">Python</span>
+
+                <span class="skill">Pandas</span>
+
+                <span class="skill">Advanced Excel</span>
+
+                <span class="skill">VBA</span>
+
+                <span class="skill">Business Intelligence</span>
+
+                <span class="skill">Data Modeling</span>
+
+                <span class="skill">Sales Analytics</span>
+
+                <span class="skill">Inventory Analytics</span>
+
+                <span class="skill">Supply Chain Analytics</span>
+
+                <span class="skill">Process Automation</span>
+
+                <span class="skill">KPI Development</span>
+
+                <span class="skill">MIS Reporting</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECTS -->
+
+    <section class="projects" id="projects">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <small>
+                    Selected Work
+                </small>
+
+                <h2>
+                    Projects that solve problems.
+                </h2>
+
+                <p>
+                    A few examples of analytics and automation
+                    solutions I've worked on.
+                </p>
+
+            </div>
+
+
+            <div class="project-grid">
+
+
+                <div class="project">
+
+                    <div class="project-number">
+                        01 / POWER BI
+                    </div>
+
+                    <h3>
+                        Sales Performance Dashboard
+                    </h3>
+
+                    <p>
+                        A management dashboard covering sales,
+                        targets, customer performance, growth,
+                        churn and outstanding analysis.
+                    </p>
+
+                    <div class="skills">
+
+                        <span class="skill">
+                            Power BI
+                        </span>
+
+                        <span class="skill">
+                            DAX
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="project">
+
+                    <div class="project-number">
+                        02 / AUTOMATION
+                    </div>
+
+                    <h3>
+                        Automated MIS Reporting
+                    </h3>
+
+                    <p>
+                        Python and Excel-based reporting automation
+                        designed to reduce repetitive manual work
+                        and improve reporting accuracy.
+                    </p>
+
+                    <div class="skills">
+
+                        <span class="skill">
+                            Python
+                        </span>
+
+                        <span class="skill">
+                            Pandas
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="project">
+
+                    <div class="project-number">
+                        03 / OPERATIONS
+                    </div>
+
+                    <h3>
+                        Pharmacy Operations Analytics
+                    </h3>
+
+                    <p>
+                        Operational KPI reporting covering order
+                        fulfillment, picking, checking, dispatch,
+                        inventory and TAT performance.
+                    </p>
+
+                    <div class="skills">
+
+                        <span class="skill">
+                            Analytics
+                        </span>
+
+                        <span class="skill">
+                            KPI
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="project">
+
+                    <div class="project-number">
+                        04 / ANALYTICS
+                    </div>
+
+                    <h3>
+                        Sales & Collection Scorecard
+                    </h3>
+
+                    <p>
+                        Performance scorecard comparing actual
+                        achievement against targets and required
+                        daily averages.
+                    </p>
+
+                    <div class="skills">
+
+                        <span class="skill">
+                            DAX
+                        </span>
+
+                        <span class="skill">
+                            Power BI
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EXPERIENCE -->
+
+    <section id="experience">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <small>
+                    Experience
+                </small>
+
+                <h2>
+                    Professional journey.
+                </h2>
+
+            </div>
+
+
+            <div class="experience">
+
+
+                <div class="job">
+
+                    <div class="job-date">
+                        May 2024 — Present
+                    </div>
+
+                    <h3>
+                        Senior Business Analyst
+                    </h3>
+
+                    <div class="company">
+                        Entero Healthcare
+                    </div>
+
+                    <p>
+                        Business intelligence, MIS reporting,
+                        sales analytics, inventory analytics,
+                        collection reporting and process
+                        automation for pharma distribution
+                        operations.
+                    </p>
+
+                </div>
+
+
+                <div class="job">
+
+                    <div class="job-date">
+                        Previous Experience
+                    </div>
+
+                    <h3>
+                        Business & Operations Analytics
+                    </h3>
+
+                    <div class="company">
+                        Healthcare & Pharmacy Operations
+                    </div>
+
+                    <p>
+                        Worked across retail pharmacy operations,
+                        inventory management, customer experience,
+                        SOP implementation and operational reporting.
+                    </p>
+
+                </div>
+
+
+                <div class="job">
+
+                    <div class="job-date">
+                        Earlier Career
+                    </div>
+
+                    <h3>
+                        Retail Operations & Inventory
+                    </h3>
+
+                    <div class="company">
+                        Pharmacy Operations
+                    </div>
+
+                    <p>
+                        Managed retail operations, inventory,
+                        replenishment, stock accuracy and
+                        customer-focused processes.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section class="contact" id="contact">
+
+        <div class="container">
+
+            <div class="contact-box">
+
+                <div class="section-title">
+
+                    <small>
+                        Contact
+                    </small>
+
+                    <h2>
+                        Let's work together.
+                    </h2>
+
+                    <p>
+                        Looking for a Business Analyst,
+                        Power BI or data analytics professional?
+                        I'd love to hear from you.
+                    </p>
+
+                </div>
+
+
+                <div class="contact-links">
+
+                    <a
+                        href="mailto:your.email@example.com"
+                        class="btn btn-primary">
+
+                        Email Me
+
+                    </a>
+
+                    <a
+                        href="#"
+                        class="btn btn-outline">
+
+                        LinkedIn
+
+                    </a>
+
+                    <a
+                        href="#"
+                        class="btn btn-outline">
+
+                        GitHub
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            © 2026 Channappa Pujari · Built with HTML & CSS
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
